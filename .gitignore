@@ -3,6 +3,7 @@
 *.o
 .zig-cache/
 zig-out/
+out/
 *.i64
 *.idb
 *.gzf

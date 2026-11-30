@@ -1,5 +1,6 @@
+param([string]$Exe=(Join-Path $PSScriptRoot '../bin/cofre-expert.exe'))
 $ErrorActionPreference='Stop'
-$exe=Join-Path $PSScriptRoot '../bin/cofre-expert.exe'
+$Exe=(Resolve-Path -LiteralPath $Exe).Path
 $senha='VM-9x!R2k#L7p@Q5'
 $cases=@(@{Name='correta';Value=$senha;Code=0},@{Name='vazia';Value='';Code=1},@{Name='curta';Value='abc';Code=1},@{Name='longa';Value=('A'*300);Code=1})
 for($i=0;$i -lt $senha.Length;$i++) {

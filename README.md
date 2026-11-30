@@ -42,7 +42,15 @@ Com Zig 0.13.0 no Windows, execute na pasta do projeto:
 
 ```powershell
 .\build.ps1 -Zig 'C:\caminho\zig.exe'
-.\tests\test.ps1
+.\tests\test.ps1 -Exe .\out\cofre-expert.exe
+```
+
+O build grava em `out/` e não altera o binário distribuído em `bin/` nem o `SHA256SUMS.txt`. Sem `-Exe`, o teste usa o binário de `bin/`.
+
+Para publicar uma nova versão, use `-Publicar`: o script recompila em `bin/` e atualiza o `SHA256SUMS.txt`. Depois, teste com `.\tests\test.ps1`, faça o commit dos dois arquivos juntos e atualize os anexos da Release (ZIP e somas), que o script não gera.
+
+```powershell
+.\build.ps1 -Zig 'C:\caminho\zig.exe' -Publicar
 ```
 
 Flags: `-O2 -s`. O executável não contém símbolos de depuração. A compilação otimizada pode fundir funções e reorganizar condições; o pseudocódigo não é o fonte original.
